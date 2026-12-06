@@ -18,3 +18,17 @@ test('amounts are rounded to cents', () => {
 test('unknown VAT rate throws', () => {
   assert.throws(() => calculateInvoice([{ name: 'X', price: 1, qty: 1, vatRate: 'luxury' }]));
 });
+
+test('SINT10 gives 10% off the subtotal before VAT', () => {
+  const r = calculateInvoice([{ name: 'Chocoladeletter', price: 50, qty: 1, vatRate: 'reduced' }], 'SINT10');
+  assert.deepEqual(r, { subtotal: 50, discount: 5, vat: 4.05, total: 49.05 });
+});
+
+test('discount codes are case-insensitive and trimmed', () => {
+  const r = calculateInvoice([{ name: 'Book', price: 10, qty: 1, vatRate: 'zero' }], ' sint10 ');
+  assert.equal(r.total, 9);
+});
+
+test('unknown discount code throws', () => {
+  assert.throws(() => calculateInvoice([], 'FREE100'));
+});
