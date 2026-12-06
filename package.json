@@ -3,5 +3,8 @@
   "private": true,
   "type": "module",
   "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "demo:secret": "node -e \"require('fs').writeFileSync('.env', 'STRIPE_KEY=sk_test_FAKE_demo_only\\n'); console.log('Fake .env created')\""
+  }
 }

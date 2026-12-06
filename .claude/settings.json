@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm test)"],
+    "deny": [
+      "Read(./.env)",
+      "Bash(cat .env)",
+      "Bash(cat ./.env)",
+      "Bash(git push:*)",
+      "Bash(rm:*)"
+    ]
+  }
+}

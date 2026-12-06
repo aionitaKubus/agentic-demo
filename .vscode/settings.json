@@ -1,0 +1,10 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "npm test": true,
+    "git push": false,
+    "rm": false,
+    "cat": false,
+    "head": false,
+    "tail": false
+  }
+}
